@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Test Pizza Order</title>
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+<h1>Test Pizza</h1>
+<p>$50.00</p>
+
+<button id="checkout-button">
+    Buy Pizza
+</button>
+
+<script>
+    const stripe = Stripe("{{ publishable_key }}");
+
+    document.getElementById("checkout-button")
+        .addEventListener("click", async () => {
+
+            const response = await fetch(
+                "/create-checkout-session",
+                {
+                    method: "POST"
+                }
+            );
+
+            const session = await response.json();
+
+            await stripe.redirectToCheckout({
+                sessionId: session.id
+            });
+        });
+</script>
+```
+
+</body>
+</html>
